@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Santos // Tech Lead & Software Engineer .NET</title>
+  <meta name="description" content="Portfólio sci-fi de David Santos — Tech Lead e Software Engineer especialista em .NET, C# e Azure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Camadas de fundo -->
+  <canvas id="matrix-rain" aria-hidden="true"></canvas>
+  <canvas id="particle-field" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Tela de boot -->
+  <div id="boot" class="boot">
+    <div class="boot-inner">
+      <pre class="boot-log" id="boot-log"></pre>
+      <div class="boot-bar"><span id="boot-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Navegação -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#hero">
+      <span class="brand-glyph">&lt;/&gt;</span>
+      <span class="brand-name">David<span class="brand-dot">.</span>dev</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about" data-i="01">Sobre</a>
+      <a href="#skills" data-i="02">Stack</a>
+      <a href="#experience" data-i="03">Experiência</a>
+      <a href="#projects" data-i="04">Projetos</a>
+      <a href="#contact" data-i="05">Contato</a>
+    </nav>
+    <div class="nav-status">
+      <span class="pulse"></span>
+      <span class="nav-status-text">DISPONÍVEL</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <p class="hero-kicker">
+          <span class="bracket">[</span> SISTEMA // INICIALIZADO <span class="bracket">]</span>
+        </p>
+        <h1 class="hero-name" data-text="DAVID SANTOS">DAVID SANTOS</h1>
+        <h2 class="hero-title">
+          <span class="prompt">&gt;</span>
+          <span id="typed-title"></span><span class="caret">_</span>
+        </h2>
+        <p class="hero-sub">
+          Arquiteto sistemas resilientes onde <em>C#</em> encontra o cosmos.
+          Tech Lead em <em>.NET</em> com mais de uma década construindo plataformas
+          escaláveis para os ecossistemas financeiro, logístico e de e-commerce.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-holo">
+            <span>Ver Projetos</span>
+            <i class="btn-scan"></i>
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            <span>Abrir Canal</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>10+</strong><span>Anos em .NET</span></div>
+          <div><strong>6+</strong><span>Devs liderados</span></div>
+          <div><strong>-50%</strong><span>Tempo de deploy</span></div>
+        </div>
+      </div>
+
+      <!-- Painel holográfico de código -->
+      <aside class="holo-panel hero-code" aria-hidden="true">
+        <div class="holo-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="holo-file">Program.cs</span>
+        </div>
+        <pre class="code"><code><span class="c-key">using</span> <span class="c-ns">System</span>;
+<span class="c-key">using</span> <span class="c-ns">Microsoft.AspNetCore.Builder</span>;
+
+<span class="c-key">var</span> builder = WebApplication.<span class="c-fn">CreateBuilder</span>(args);
+builder.Services.<span class="c-fn">AddSingleton</span>&lt;<span class="c-type">IDelivery</span>, <span class="c-type">SpartaEngine</span>&gt;();
+
+<span class="c-key">var</span> app = builder.<span class="c-fn">Build</span>();
+
+app.<span class="c-fn">MapGet</span>(<span class="c-str">"/"</span>, () =&gt; <span class="c-str">"Olá, universo."</span>);
+app.<span class="c-fn">MapGet</span>(<span class="c-str">"/rota"</span>, (<span class="c-type">IDelivery</span> svc) =&gt;
+    svc.<span class="c-fn">Simular</span>(<span class="c-str">"São Paulo"</span>));
+
+<span class="c-key">await</span> app.<span class="c-fn">RunAsync</span>();</code></pre>
+      </aside>
+
+      <a href="#about" class="scroll-cue" aria-label="Rolar">
+        <span></span>ROLAR
+      </a>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <h2 class="section-title" data-glitch="Sobre">Sobre</h2>
+      </div>
+      <div class="about-grid">
+        <div class="holo-panel about-card reveal">
+          <h3>O desenvolvedor por trás da interface</h3>
+          <p>
+            Sou <strong>David Gomes dos Santos</strong>, Tech Lead e Software Engineer sênior
+            que trata arquitetura de software como projeto de espaçonave — cada componente
+            tolerante a falhas, cada milissegundo contabilizado. De microsserviços em
+            <strong>ASP.NET Core</strong> a sistemas orientados a eventos na <strong>Azure</strong>,
+            construo plataformas feitas para durar.
+          </p>
+          <p>
+            Já liderei squads de 6+ desenvolvedores em metodologias ágeis na Ambev Tech, atuo no
+            ecossistema financeiro e de crédito na UY3 — após passagens por BTG Pactual e AMCom — e sou
+            <strong>Microsoft Certified: Azure Solutions Architect Expert</strong>. Minha obsessão:
+            abstrações limpas, performance implacável e código que eu gostaria de ler.
+          </p>
+          <ul class="about-tags">
+            <li>Domain-Driven Design</li>
+            <li>SOLID & Clean Architecture</li>
+            <li>CQRS</li>
+            <li>Cloud-Native</li>
+            <li>CI/CD</li>
+          </ul>
+        </div>
+
+        <div class="about-3d reveal">
+          <div class="logo-stage">
+            <div class="cube" id="cube">
+              <span class="face f-front">.NET</span>
+              <span class="face f-back">C#</span>
+              <span class="face f-right">async</span>
+              <span class="face f-left">LINQ</span>
+              <span class="face f-top">{ }</span>
+              <span class="face f-bottom">&lt;/&gt;</span>
+            </div>
+            <div class="logo-ring"></div>
+            <div class="logo-ring ring-2"></div>
+            <div class="logo-glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <h2 class="section-title" data-glitch="Stack">Stack</h2>
+      </div>
+      <p class="section-lead">Sistemas principais online. Passe o cursor sobre um nó para ativar.</p>
+      <div class="orbs" id="orbs">
+        <!-- preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <span class="section-index">03</span>
+        <h2 class="section-title" data-glitch="Experiência">Experiência</h2>
+      </div>
+      <p class="section-lead">Registro de bordo // trajetória profissional.</p>
+      <div class="timeline" id="timeline">
+        <!-- preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="section-index">04</span>
+        <h2 class="section-title" data-glitch="Projetos">Projetos</h2>
+      </div>
+      <p class="section-lead">Missões selecionadas do arquivo.</p>
+      <div class="projects" id="projects-grid">
+        <!-- preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contact" class="section">
+      <div class="section-head">
+        <span class="section-index">05</span>
+        <h2 class="section-title" data-glitch="Contato">Contato</h2>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-intro reveal">
+          <h3>Abra um canal</h3>
+          <p>Tem um sistema que precisa de arquitetura? Transmita sua mensagem e eu respondo em um ciclo orbital.</p>
+          <div class="contact-meta">
+            <a href="mailto:davidgomesdosantos@gmail.com"><span class="c-glyph">@</span> davidgomesdosantos@gmail.com</a>
+            <a href="tel:+5511978251910"><span class="c-glyph">☎</span> (11) 97825-1910</a>
+            <a href="https://github.com/davidgomesdh" target="_blank" rel="noopener"><span class="c-glyph">⌁</span> github.com/davidgomesdh</a>
+            <a href="https://www.linkedin.com/in/david-santos-95381193/" target="_blank" rel="noopener noreferrer"><span class="c-glyph">◈</span> linkedin.com/in/david-santos-95381193</a>
+            <a href="#"><span class="c-glyph">◎</span> São Paulo · SP · Brasil</a>
+          </div>
+        </div>
+        <form class="holo-panel contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Identificador</label>
+            <input type="text" id="name" name="name" placeholder="Seu nome" required />
+          </div>
+          <div class="field">
+            <label for="email">Canal de Comunicação</label>
+            <input type="email" id="email" name="email" placeholder="voce@dominio.com" required />
+          </div>
+          <div class="field">
+            <label for="message">Transmissão</label>
+            <textarea id="message" name="message" rows="4" placeholder="Descreva sua missão..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-holo btn-block">
+            <span id="submit-label">Transmitir Mensagem</span>
+            <i class="btn-scan"></i>
+          </button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> David Gomes dos Santos</span>
+    <span class="footer-sep">//</span>
+    <span>Construído no futuro, entregue hoje.</span>
+    <span class="footer-sep">//</span>
+    <span class="footer-status"><span class="pulse"></span> TODOS OS SISTEMAS OPERANTES</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
